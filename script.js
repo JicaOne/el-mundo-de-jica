@@ -252,29 +252,18 @@ if (formularioJuego && listaJuegos && resultadoJuego) {
         evento.preventDefault();
 
         const nombre =
-            document.getElementById("Minecraft").value.trim();
+            document.getElementById("nombreJuego").value.trim();
 
         const descripcion =
-            document.getElementById("Un juego de construcción y supervivencia.").value.trim();
+            document.getElementById("descripcionJuego").value.trim();
 
         const imagen =
-            document.getElementById("minecraft.jpg").value.trim();
+            document.getElementById("imagenJuego").value.trim();
 
         const enlace =
-            document.getElementById("https://www.minecraft.net").value.trim();
+            document.getElementById("enlaceJuego").value.trim();
 
-        if (
-            nombre === "" ||
-            descripcion === "" ||
-            imagen === "" ||
-            enlace === ""
-        ) {
-            resultadoJuego.textContent =
-                "Debes completar todos los campos.";
-
-            resultadoJuego.style.color = "red";
-            return;
-        }
+        
 
         // Crear la tarjeta
 
@@ -320,4 +309,3 @@ if (formularioJuego && listaJuegos && resultadoJuego) {
         formularioJuego.reset();
     });
 }
-console.log(formularioJuego);
