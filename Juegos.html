@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis juegos favoritos</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <nav class="menu">
+    <button
+        id="abrirMenu"
+        class="abrir-menu"
+        type="button"
+        aria-label="Abrir menú">
+        ☰
+    </button>
+
+    <div id="enlacesMenu" class="enlaces-menu">
+        <a href="index.html">Inicio</a>
+        <a href="juegos.html">Mis juegos</a>
+
+        <button id="cambiarTema" type="button">
+            🌙 Modo oscuro
+        </button>
+    </div>
+</nav>
+
+    <div class="seccion-juegos">
+    <h1>Mis juegos favoritos</h1>
+<p class="contador">
+    Favoritos seleccionados:
+    <span id="cantidadFavoritos">0</span>
+<div class="buscador">
+    <input
+        id="buscarJuego"
+        type="search"
+        placeholder="Buscar un juego..."
+    >
+
+    <p id="sinResultados">
+        No encontramos ese juego.
+    </p>
+</div>
+</p>
+
+    <div class="lista-juegos">
+
+        <article class="juego">
+            <img src="warframe.jpg" alt="Warframe">
+
+            <div class="contenido-juego">
+    <h2>Warframe</h2>
+
+    <p>Un juego de acción, misiones y combates espaciales.</p>
+
+    <a href="https://www.warframe.com"
+       target="_blank"
+       class="boton-juego">
+        Ver juego
+    </a>
+
+    <button type="button"
+        class="boton-favorito"
+        data-juego="Warframe">
+    🤍 Agregar a favoritos
+</button>
+</div>
+        </article>
+
+        <article class="juego">
+            <img src="diablo.jpg" alt="Diablo IV">
+
+            <div class="contenido-juego">
+    <h2>Diablo IV</h2>
+
+    <p>Un juego de acción, aventura y creación de personajes.</p>
+
+    <a href="https://www.warframe.com"
+       target="_blank"
+       class="boton-juego">
+        Ver juego
+    </a>
+
+    <button type="button"
+        class="boton-favorito"
+        data-juego="Diablo IV">
+    🤍 Agregar a favoritos
+</button>
+</div>
+        </article>
+
+        <article class="juego">
+            <img src="palworld.jpg" alt="Palworld">
+
+            <div class="contenido-juego">
+    <h2>Palworld</h2>
+
+    <p>Un mundo de supervivencia, construcción y criaturas.</p>
+
+    <a href="https://www.warframe.com"
+       target="_blank"
+       class="boton-juego">
+        Ver juego
+    </a>
+
+    <button type="button"
+        class="boton-favorito"
+        data-juego="Palworld">
+    🤍 Agregar a favoritos
+</button>
+</div>
+        </article>
+
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
