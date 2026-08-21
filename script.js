@@ -236,7 +236,7 @@ if (botonAbrirMenu && enlacesMenu) {
     });
 }
 
-// Agregar juegos desde el formulario
+/// Agregar y guardar juegos
 
 const formularioJuego =
     document.getElementById("formularioJuego");
@@ -246,6 +246,86 @@ const listaJuegos =
 
 const resultadoJuego =
     document.getElementById("resultadoJuego");
+
+// Recuperar juegos guardados
+
+let juegosAgregados =
+    JSON.parse(localStorage.getItem("juegosAgregados")) || [];
+
+
+// Función para crear una tarjeta
+
+function crearTarjetaJuego(juego) {
+    const tarjeta = document.createElement("article");
+    tarjeta.classList.add("juego");
+
+    const imagenNueva = document.createElement("img");
+    imagenNueva.src = juego.imagen;
+    imagenNueva.alt = juego.nombre;
+
+    const contenido = document.createElement("div");
+    contenido.classList.add("contenido-juego");
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = juego.nombre;
+
+    const parrafo = document.createElement("p");
+    parrafo.textContent = juego.descripcion;
+
+    const botonEnlace = document.createElement("a");
+    botonEnlace.href = juego.enlace;
+    botonEnlace.target = "_blank";
+    botonEnlace.rel = "noopener noreferrer";
+    botonEnlace.classList.add("boton-juego");
+    botonEnlace.textContent = "Ver juego";
+const botonEliminar = document.createElement("button");
+
+botonEliminar.type = "button";
+botonEliminar.classList.add("boton-eliminar");
+botonEliminar.textContent = "🗑️ Eliminar";
+
+botonEliminar.addEventListener("click", function() {
+    const confirmar = confirm(
+        "¿Quieres eliminar " + juego.nombre + "?"
+    );
+
+    if (confirmar) {
+        juegosAgregados = juegosAgregados.filter(
+            function(juegoGuardado) {
+                return juegoGuardado.nombre !== juego.nombre;
+            }
+        );
+
+        localStorage.setItem(
+            "juegosAgregados",
+            JSON.stringify(juegosAgregados)
+        );
+
+        tarjeta.remove();
+    }
+});
+    contenido.appendChild(titulo);
+    contenido.appendChild(parrafo);
+    contenido.appendChild(botonEnlace);
+    contenido.appendChild(botonEliminar);
+
+    tarjeta.appendChild(imagenNueva);
+    tarjeta.appendChild(contenido);
+
+    listaJuegos.appendChild(tarjeta);
+}
+
+
+// Mostrar los juegos guardados al abrir la página
+
+if (listaJuegos) {
+    juegosAgregados.forEach(function(juego) {
+        crearTarjetaJuego(juego);
+    });
+}
+
+
+// Detectar el envío del formulario
 
 if (formularioJuego && listaJuegos && resultadoJuego) {
     formularioJuego.addEventListener("submit", function(evento) {
@@ -263,46 +343,38 @@ if (formularioJuego && listaJuegos && resultadoJuego) {
         const enlace =
             document.getElementById("enlaceJuego").value.trim();
 
-        
+        if (
+            nombre === "" ||
+            descripcion === "" ||
+            imagen === "" ||
+            enlace === ""
+        ) {
+            resultadoJuego.textContent =
+                "Debes completar todos los campos.";
 
-        // Crear la tarjeta
+            resultadoJuego.style.color = "red";
+            formularioJuego.reset();
+            return;
+        }
 
-        const tarjeta = document.createElement("article");
-        tarjeta.classList.add("juego");
+        const nuevoJuego = {
+            nombre: nombre,
+            descripcion: descripcion,
+            imagen: imagen,
+            enlace: enlace
+        };
 
-        const imagenNueva = document.createElement("img");
-        imagenNueva.src = imagen;
-        imagenNueva.alt = nombre;
+        juegosAgregados.push(nuevoJuego);
 
-        const contenido = document.createElement("div");
-        contenido.classList.add("contenido-juego");
+        localStorage.setItem(
+            "juegosAgregados",
+            JSON.stringify(juegosAgregados)
+        );
 
-        const titulo = document.createElement("h2");
-        titulo.textContent = nombre;
-
-        const parrafo = document.createElement("p");
-        parrafo.textContent = descripcion;
-
-        const botonEnlace = document.createElement("a");
-        botonEnlace.href = enlace;
-        botonEnlace.target = "_blank";
-        botonEnlace.rel = "noopener noreferrer";
-        botonEnlace.classList.add("boton-juego");
-        botonEnlace.textContent = "Ver juego";
-
-        // Colocar los elementos dentro de la tarjeta
-
-        contenido.appendChild(titulo);
-        contenido.appendChild(parrafo);
-        contenido.appendChild(botonEnlace);
-
-        tarjeta.appendChild(imagenNueva);
-        tarjeta.appendChild(contenido);
-
-        listaJuegos.appendChild(tarjeta);
+        crearTarjetaJuego(nuevoJuego);
 
         resultadoJuego.textContent =
-            "¡" + nombre + " fue agregado correctamente!";
+            "¡" + nombre + " fue agregado y guardado!";
 
         resultadoJuego.style.color = "green";
 
