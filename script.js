@@ -235,3 +235,89 @@ if (botonAbrirMenu && enlacesMenu) {
         }
     });
 }
+
+// Agregar juegos desde el formulario
+
+const formularioJuego =
+    document.getElementById("formularioJuego");
+
+const listaJuegos =
+    document.querySelector(".lista-juegos");
+
+const resultadoJuego =
+    document.getElementById("resultadoJuego");
+
+if (formularioJuego && listaJuegos && resultadoJuego) {
+    formularioJuego.addEventListener("submit", function(evento) {
+        evento.preventDefault();
+
+        const nombre =
+            document.getElementById("Minecraft").value.trim();
+
+        const descripcion =
+            document.getElementById("Un juego de construcción y supervivencia.").value.trim();
+
+        const imagen =
+            document.getElementById("minecraft.jpg").value.trim();
+
+        const enlace =
+            document.getElementById("https://www.minecraft.net").value.trim();
+
+        if (
+            nombre === "" ||
+            descripcion === "" ||
+            imagen === "" ||
+            enlace === ""
+        ) {
+            resultadoJuego.textContent =
+                "Debes completar todos los campos.";
+
+            resultadoJuego.style.color = "red";
+            return;
+        }
+
+        // Crear la tarjeta
+
+        const tarjeta = document.createElement("article");
+        tarjeta.classList.add("juego");
+
+        const imagenNueva = document.createElement("img");
+        imagenNueva.src = imagen;
+        imagenNueva.alt = nombre;
+
+        const contenido = document.createElement("div");
+        contenido.classList.add("contenido-juego");
+
+        const titulo = document.createElement("h2");
+        titulo.textContent = nombre;
+
+        const parrafo = document.createElement("p");
+        parrafo.textContent = descripcion;
+
+        const botonEnlace = document.createElement("a");
+        botonEnlace.href = enlace;
+        botonEnlace.target = "_blank";
+        botonEnlace.rel = "noopener noreferrer";
+        botonEnlace.classList.add("boton-juego");
+        botonEnlace.textContent = "Ver juego";
+
+        // Colocar los elementos dentro de la tarjeta
+
+        contenido.appendChild(titulo);
+        contenido.appendChild(parrafo);
+        contenido.appendChild(botonEnlace);
+
+        tarjeta.appendChild(imagenNueva);
+        tarjeta.appendChild(contenido);
+
+        listaJuegos.appendChild(tarjeta);
+
+        resultadoJuego.textContent =
+            "¡" + nombre + " fue agregado correctamente!";
+
+        resultadoJuego.style.color = "green";
+
+        formularioJuego.reset();
+    });
+}
+console.log(formularioJuego);

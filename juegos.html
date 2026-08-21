@@ -45,8 +45,43 @@
         No encontramos ese juego.
     </p>
 </div>
-</p>
 
+<section class="agregar-juego">
+    <h2>Agregar un nuevo juego</h2>
+
+    <form id="formularioJuego">
+        <label for="nombreJuego">Nombre del juego</label>
+        <input
+            id="nombreJuego"
+            type="text"
+            placeholder="Ejemplo: Minecraft"
+        >
+
+        <label for="descripcionJuego">Descripción</label>
+        <textarea
+            id="descripcionJuego"
+            placeholder="Describe brevemente el juego"
+        ></textarea>
+
+        <label for="imagenJuego">Nombre de la imagen</label>
+        <input
+            id="imagenJuego"
+            type="text"
+            placeholder="Ejemplo: minecraft.jpg"
+        >
+
+        <label for="enlaceJuego">Enlace del juego</label>
+        <input
+            id="enlaceJuego"
+            type="url"
+            placeholder="https://..."
+        >
+
+        <button type="submit">Agregar juego</button>
+
+        <p id="resultadoJuego"></p>
+    </form>
+</section>
     <div class="lista-juegos">
 
         <article class="juego">
